@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.env
+.venv
+venv/
+*.egg-info/
+dist/
+build/
+
+# uv
+.uv-seed
+
+# IDE
+.vscode/
+.idea/
+
+# Test
+.pytest_cache/
+
+# ai-related
+.history
+.aicache
+
+# logs
+logs/*
+!logs
+
+# data
+**/data/vosk/**
+**/data/mediapipe/**
+!**/data/**/*.md
+

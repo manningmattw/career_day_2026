@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "career-day"
+description = "AR-Enhanced Presentation System for a Career Day 2026"
+version = "0.1.0"
+authors = [{name = "Matthew Manning", email = "manningmattw@gmail.com"}]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.12.5",
+    "yaml-rs>=0.0.14",
+    "scipy>=1.17.1",
+    "mediapipe>=0.10.32",
+    "opencv-python>=4.13.0.92",
+    "pygame>=2.6.1",
+    "vosk>=0.3.45",
+    "sounddevice>=0.5.5",
+    "speechrecognition>=3.14.5",
+    "openai>=2.22.0",
+    "python-dotenv>=1.2.1",
+    "sound>=0.1.0",
+    "google-genai>=1.66.0",
+    "pynng>=0.7.2",
+    "msgpack>=1.1.2",
+    "concurrent-log-handler>=0.9.29",
+    "edge-tts>=7.2.7",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.0",
+    "flake8>=7.3.0",
+    "flake8-pyproject>=1.2.4",
+    "ipython>=9.11.0",
+    "pytest>=9.0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["career_day*"]
+
+[tool.uv]
+# Optimization for high-performance development
+native-tls = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+    "test",
+]
+
+[tool.black]
+line-length = 120
+include ='\.py?$'
+extend-exclude = '/(\.aicache|\.history|*\assets)/'
+
+[tool.flake8]
+max-line-length = 120

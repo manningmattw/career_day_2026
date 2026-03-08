@@ -1,0 +1,7 @@
+.env
+!.history
+!.history/*
+!.aicache
+!.aicache/*
+!logs/
+!logs/*

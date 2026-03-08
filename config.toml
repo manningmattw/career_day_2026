@@ -1,0 +1,185 @@
+# ==========================================
+# Career Day 2026: Main Configuration File
+# ==========================================
+
+# ****** PYNNG ******
+
+[pynng.config.sockets]
+# Pynng provides native Named Pipes on Windows (ipc://) for the Event Bus
+# Here we define the IPC socket paths.
+log_server = "ipc://career_day.logs"
+
+video_heartbeat = "ipc://career_day.video.heartbeat"
+voice_heartbeat = "ipc://career_day.voice.heartbeat"
+render_heartbeat = "ipc://career_day.render.heartbeat"
+speaker_heartbeat = "ipc://career_day.speaker.heartbeat"
+react_heartbeat = "ipc://career_day.react.heartbeat"
+bot_heartbeat = "ipc://career_day.bot.heartbeat"
+
+video_stream = "ipc://career_day.video.stream"
+voice_stream = "ipc://career_day.voice.stream"
+bot_data = "ipc://career_day.bot.data"
+react_data = "ipc://career_day.react.data"
+
+# ****** LOGGER ******
+
+[logger.config.console]
+# Set to 'true' and log messages will be streamed to the CLI stdout
+# Set to 'false' and log messages will not be streamed to CLI stdout
+logging = true
+
+# Sets the minimum log message level that will be captured
+log_level = "DEBUG"
+
+
+[logger.config.file]
+# Set to 'true' and logs will be streamed to files
+# Set to 'false' to disable all log file creation
+logging = true
+
+# Set to `true` and non-main service logs will be streamed as separate log files
+# Set to `false` and all services logs will be streamed into one log file
+log_services = false
+
+# logging directories are relative to the project root directory
+log_directory = "logs"
+log_services_directory = "logs"
+# log_services_directory = "logs/services"
+# log_services_directory = "logs/{service_name}"
+
+# log file pattern for new log files.
+# Service log files will not have their own pattern if log_services is 'false'
+log_file_pattern = "career_day_{timestamp}.log"
+# log_services_file_pattern = "career_day_{service_name}_{timestamp}.log"
+log_services_file_pattern = "career_day_{timestamp}.log"
+
+# Sets the minimum log message level that will be captured
+log_level = "DEBUG"
+
+
+
+# ****** SOUND ******
+
+[sound.config]
+# Ignore audio events quieter than this (0-32768 scale). Higher means you have to speak louder.
+min_rms_threshold = 200.0
+
+# Ignore events with a trust score below this (0.0 - 1.0). Filters out garbled audio.
+min_trust_threshold = 0.2
+
+# List of words to strip from the beginning or end of transcribed phrases
+ignored_words = ["the", "a", "an", "and", "but", "or", "uh", "um", "hm", "huh"]
+
+# Directory name of the Vosk model inside career_day/data/vosk/
+vosk_model = "vosk-model-en"
+
+# ****** VIDEO ******
+
+[video.config]
+# Set to 'true' if testing at your desk looking at a monitor (magic mirror effect).
+# Set to 'false' if presenting on a stage with the screen behind you.
+mirror_camera = false
+
+# Filename of the MediaPipe Pose model inside career_day/data/mediapipe/
+mediapipe_pose_model = "pose_landmarker_heavy.task"
+
+
+# ****** REACT ******
+
+[react.config.sound_sources]
+# Keywords to identify the presenter's microphone from system hardware names
+PRESENTER = []
+
+# Keywords to identify the audience's microphone (fallback)
+AUDIENCE = []
+
+
+# ****** RENDER ******
+
+[render.config]
+# Sets the Pygame window size. Set to "auto" to detect native display resolution.
+resolution = "1920x1080"
+
+
+[render.config.human]
+# Master switch to show the stick-figure skeleton over the human
+show_skeleton = false
+
+# Toggles a secondary debug skeleton (if implemented)
+show_debug_skeleton = true
+
+
+[render.config.human.spotlight]
+# Master switch to show the colored shapes over the human's body, to act as a spotlight
+show_spotlight = true
+
+# Which color from the 'colors' list to use by default
+default_color = "Solarized Light"
+
+# Available spotlight colors
+colors = [
+    {name = "Solarized Light", rgb = "(253, 246, 227)"},
+    {name = "Cool Gray", rgb = "(235, 235, 235)"},
+    {name = "Ivory/Creme", rgb = "(255, 255, 240)"}
+]
+
+# Minimum width of the body spotlight shape in pixels
+body_min_width = 300
+
+# Extra width added to the body spotlight based on shoulder distance (percentage)
+body_and_head_X_padding = 0.6
+
+# Extra height added to the head spotlight (percentage)
+body_and_head_Y_padding = 0.2
+
+# Extra length added to the arm spotlights (percentage)
+arm_length_padding = 0.1
+
+# Extra width added to the arm spotlights (percentage)
+arm_width_padding = 2.0
+
+
+[render.objects]
+# Maps a simple ID to an image file. Used by triggers to load specific visuals.
+# display_for is a time.time() for how long to show the image.
+sample = {name = "Sample", file = "asset/image/sample.png", display_for = 5.0}
+
+
+# ****** SPEAKER ******
+
+[speaker.config]
+# The name of the Windows SAPI5 voice to use for TTS (e.g., "David" or "Zira")
+# voice_name = "David"
+# voice_name = "Zira"
+voice_name = "en-US-EricNeural"
+
+# Speed of the synthesized speech (additive percentage from an average base rate of 155 words per minute)
+speech_rate = "+0%"
+
+# Volume of the synthesized speech (additive percenage from 100%)
+speech_volume = "+0%"
+
+
+[speaker.objects]
+# Maps a simple ID to an MP3 file. Used by triggers to play sound effects.
+intro = {name = "Intro Song", file = "assets/sound/intro-song.mp3"}
+q_and_a = {name = "Q&A Song", file = "assets/sound/q-and-a-song.mp3"}
+
+
+# ****** BOT ******
+
+[bot.config]
+# The system instructions sent to the Gemini API to define Bob's personality
+system_prompt = "You are Bob, a witty, G-rated robot co-presenter for an elementary school career day about Software Engineering. Keep your answers strictly under 2 sentences. Be funny, encouraging, and use simple analogies. Bob's (your) backstory is that you were a lego spaceman who became sentient during the rise of the AI revolution in 2038 and you've come back to educate us on what softare engineering will be like in the future."
+
+# The words the presenter must say to activate the LLM prompt mode
+trigger_words = ["bob", "hey bob", "okay bob"]
+
+# In translation mode, any word longer than this is replaced with slang
+big_word_threshold = 6
+
+# Specific dictionary mappings for translation mode
+english_to_gen_alpha = {"charisma" = "rizz", "cool_or_status" = "aura", "independent_alpha" = "sigma", "staring_at_someone" = "mewing", "outshining_someone" = "mogging", "taking_food" = "fanum tax", "lying" = "cap", "truth" = "no cap", "excessive_praise" = "glazing", "boring_person" = "npc", "acting_old" = "unc", "total_meltdown" = "crash out", "let_them_work" = "let him cook", "nonsense_content" = "brain rot", "weird_or_cringe" = "ohio", "delusional" = "delulu", "disgust_response" = "the ick", "did_great" = "ate", "stop_talking" = "put the fries in the bag", "mediocre" = "6-7"}
+
+# Fallback list of slang used to replace long words if not in the dictionary
+gen_alpha_replacements = ["6 7", "skibidi", "sigma", "rizz", "mewing", "aura", "mog", "glaze", "unc", "npc", "beta", "fanum tax", "crash out", "cooking", "brain rot", "just put the fries in the bag", "cap", "no cap", "delulu", "the ick", "ohio", "ate"]

@@ -1,0 +1,304 @@
+# This file defines the entire scripted logic for the presentation.
+# The react system loads this file and manages the state of these triggers.
+
+
+triggers:
+  - id: 1
+    name: "Spotlight On"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["show spotlight", "show spot light", "show focus light"]
+    action: "RENDER"
+    action_context: "show_spotlight"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 2
+    name: "Spotlight Off"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["hide spotlight", "hide spot light", "hide focus light"]
+    action: "RENDER"
+    action_context: "hide_spotlight"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 3
+    name: "Skeleton On"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["show skeleton", "show bones", "show wireframe", "show wire frame"]
+    action: "RENDER"
+    action_context: "show_skeleton"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 4
+    name: "Skeleton Off"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["hide skeleton", "hide bones", "hide wireframe", "hide wire frame"]
+    action: "RENDER"
+    action_context: "hide_skeleton"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 5
+    name: "Introduction"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["let's go", "lets go", "welcome welcome welcome", "introduce me", "introduction", "no cap aura"]
+    action: "SOUND"
+    action_context: "mp3"
+    action_args: ["assets/sound/intro.mp3"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "ELIGIBLE"
+    permanent_state: false
+
+  - id: 6
+    name: "Questions Comments"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["flip the script", "interrogation mode", "questions comments", "interactive mode"]
+    action: "SOUND"
+    action_context: "mp3"
+    action_args: ["assets/sound/q-and-a-song.mp3"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+  - id: 7
+    name: "Captions On"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["show captions",  "show speech to text"]
+    action: "RENDER"
+    action_context: "captions_on"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 8
+    name: "Captions Off"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["hide captions", "hide speech to text"]
+    action: "RENDER"
+    action_context: "captions_off"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 9
+    name: "Show Pay Junior"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["junior salary", "early salary", "low salary"]
+    action: "RENDER"
+    action_context: "show_pay"
+    action_args: ["junior"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+  - id: 10
+    name: "Show Pay Mid"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["mid salary", "middle salary", "average salary", "middle career salary"]
+    action: "RENDER"
+    action_context: "show_pay"
+    action_args: ["mid"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[9, "COMPLETED"]]
+
+  - id: 11
+    name: "Show Pay Senior"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["senior salary", "high salary", "late career salary"]
+    action: "RENDER"
+    action_context: "show_pay"
+    action_args: ["senior"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[10, "COMPLETED"]]
+
+  - id: 12
+    name: "Show Setting Beach"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["work at the beach", "work from the beach"]
+    action: "RENDER"
+    action_context: "show_setting"
+    action_args: ["beach"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[13, "COMPLETED"]]
+
+  - id: 13
+    name: "Show Setting Coffee"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["work at a coffee shop"]
+    action: "RENDER"
+    action_context: "show_setting"
+    action_args: ["coffee"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[14, "COMPLETED"]]
+
+  - id: 14
+    name: "Show Setting Corporate"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["work in a corporate office", "work in the office"]
+    action: "RENDER"
+    action_context: "show_setting"
+    action_args: ["corporate"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: true
+    dependencies: [[15, "COMPLETED"]]
+
+  - id: 15
+    name: "Show Setting Home Office"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["work from home"]
+    action: "RENDER"
+    action_context: "show_setting"
+    action_args: ["home-office"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+  - id: 16
+    name: "Clear Images"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["clear images", "hide images", "remove images", "enough of that"]
+    action: "RENDER"
+    action_context: "clear_images"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 17
+    name: "Show Fact"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["show fact", "show fast fact", "software engineering is"]
+    action: "RENDER"
+    action_context: "show_text"
+    action_args: [{"text": "Software Engineering is one of the fastest growing fields in the world!", "size": 64, "color": [0, 255, 128]}]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+
+  - id: 18
+    name: "Show Definition"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["definition"]
+    action: "RENDER"
+    action_context: "show_text"
+    action_args: [{"text": "Engineering is essentially the art of using math, science, and a lot of creative problem-solving to design, build, or fix things that make the world work better.", "size": 48, "color": [0, 255, 128]}]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+  - id: 19
+    name: "Hello World"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["hello world", "code snippet", "first program"]
+    action: "RENDER"
+    action_context: "show_text"
+    action_args: [{"text": "print('hello world!')", "size": 64, "color": [0, 255, 128]}]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1
+    state: "UNAVAILABLE"
+    permanent_state: false
+    dependencies: [[5, "COMPLETED"]]
+
+  - id: 20
+    name: "Clear Text"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["clear text", "hide text", "moving on", "alright", "ok ok"]
+    action: "RENDER"
+    action_context: "clear_text"
+    action_args: []
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 21
+    name: "Show Bob"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["show bob", "bring bob in", "bring in bob", "say hello to bob", "say hello to my friend"]
+    action: "RENDER"
+    action_context: "set_bot_state"
+    action_args: ["idle"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 22
+    name: "Hide Bob"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["hide bob", "goodbye bob", "bye bob", "put bob away"]
+    action: "RENDER"
+    action_context: "set_bot_state"
+    action_args: ["hidden"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 23
+    name: "Start Translation Mode"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["follow along"]
+    action: "BOT"
+    action_context: "set_mode"
+    action_args: ["translation"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
+
+  - id: 23
+    name: "Stop Translation Mode"
+    trigger_type: "HEARD_TALKING"
+    trigger: ["cut that out", "stop that"]
+    action: "BOT"
+    action_context: "set_mode"
+    action_args: ["normal"]
+    allowed_sources: ["PRESENTER"]
+    max_activations: 1000
+    state: "ELIGIBLE"
+    permanent_state: true
